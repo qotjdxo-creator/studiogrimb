@@ -324,19 +324,21 @@ html[data-concept="c"] .work-title{font-family:'Black Han Sans','Pretendard Vari
 html[data-concept="c"] .work-tag{color:#9db3ff;font-size:9px}
 html[data-concept="c"] .work-meta{font-family:'Barlow Condensed',sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#a9a69d}
 @media(min-width:760px){html[data-concept="c"] .works-grid{grid-template-columns:repeat(3,minmax(0,1fr))}html[data-concept="c"] .work-title{font-size:19px}html[data-concept="c"] .work-fig{aspect-ratio:4/3}}
-/* Book placeholder cover */
-.book-cover{aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:space-between;padding:14px 12px;background:var(--surface);border:1px solid var(--line);position:relative;overflow:hidden;transition:transform .3s}
+/* Book covers */
+.book-cover{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;padding:16px 14px;background:#fff;border:1px solid var(--line);position:relative;overflow:hidden;transition:transform .3s}
 @media(hover:hover){.book-btn:hover .book-cover{transform:translateY(-3px)}}
-.bc-year{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;letter-spacing:.06em;color:var(--accent)}
-.bc-title{font-family:'Hahmlet',serif;font-weight:700;font-size:clamp(15px,3.5vw,21px);line-height:1.32;letter-spacing:-.01em;word-break:keep-all}
-.bc-note{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
-html[data-concept="a"] .book-cover{background:transparent;border:1px solid var(--line2)}
-html[data-concept="a"] .bc-title{font-family:'Black Han Sans','Pretendard Variable','Pretendard',sans-serif;font-weight:400}
-html[data-concept="b"] .bc-title{font-family:'Hahmlet',serif}
-html[data-concept="c"] .book-cover{background:#1E44B8;border:0;color:#F4F3EE}
-html[data-concept="c"] .bc-year{color:#F4F3EE}
-html[data-concept="c"] .bc-title{font-family:'Black Han Sans','Pretendard Variable','Pretendard',sans-serif;font-weight:400}
-html[data-concept="c"] .bc-note{color:rgba(244,243,238,.75)}
+.book-cover img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;box-shadow:0 14px 24px -16px rgba(17,17,17,.55),0 2px 6px -2px rgba(17,17,17,.22);transition:transform .3s}
+@media(hover:hover){.book-btn:hover .book-cover img{transform:scale(1.02)}}
+.book-badge{position:absolute;top:10px;left:10px;z-index:1;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;line-height:1.2;padding:4px 7px;background:var(--bg);color:var(--muted);border:1px solid var(--line2)}
+.book-sub{margin-top:8px;font-size:14px;color:var(--muted);line-height:1.55;word-break:keep-all}
+.book-note{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.55;word-break:keep-all}
+.modal-book-media{display:flex;justify-content:center;align-items:center;padding:22px 20px 8px;background:#fff;border-bottom:1px solid var(--line)}
+.modal-book-media img{max-height:48vh;max-width:100%;width:auto;height:auto;object-fit:contain;box-shadow:0 18px 30px -18px rgba(17,17,17,.55),0 2px 6px -2px rgba(17,17,17,.22)}
+html[data-concept="b"] .book-cover{background:#FFFDF8}
+html[data-concept="b"] .modal-book-media{background:#FFFDF8}
+html[data-concept="c"] .book-cover{background:#F4F3EE;border:0}
+html[data-concept="c"] .book-badge{background:#111;color:#F4F3EE;border-color:#F4F3EE}
+html[data-concept="c"] .modal-book-media{background:#F4F3EE;border-bottom-color:rgba(244,243,238,.24)}
 
 /* Canvas accordion */
 .canvas-acc{margin-top:44px;border-top:2px solid var(--fg);border-bottom:2px solid var(--fg)}
@@ -1397,92 +1399,162 @@ const DATA = {
  ],
  "books": [
   {
+   "id": "book_01_2025",
    "year": "2025",
    "title": {
-    "ko": "구름껴도맑음 — 10주년 에디션",
+    "ko": "구름 껴도 맑음 : 10주년 기념 특별판",
     "en": "Sunny Even When Cloudy — 10th Anniversary Edition"
    },
+   "subtitle": {
+    "ko": "달콤한 신혼의 모든 순간",
+    "en": "Every Moment of a Sweet Newlywed Life"
+   },
    "pub": {
-    "ko": "",
-    "en": ""
-   }
+    "ko": "중앙북스(books)",
+    "en": "Joongang Books"
+   },
+   "pubDate": "2025-09-23",
+   "cover": "book_01_2025.jpg",
+   "inStock": true,
+   "url": "https://www.yes24.com/product/goods/154287486"
   },
   {
+   "id": "book_02_2024",
    "year": "2024",
    "title": {
-    "ko": "Rainbow Cat Jelly",
+    "ko": "무지개빛 고양이 젤리",
     "en": "Rainbow Cat Jelly"
    },
+   "subtitle": null,
    "pub": {
-    "ko": "",
-    "en": ""
-   }
+    "ko": "리니테일",
+    "en": "Rinitale"
+   },
+   "pubDate": "2024-10-17",
+   "cover": "book_02_2024.jpg",
+   "inStock": true,
+   "url": "https://www.yes24.com/product/goods/136448548"
   },
   {
+   "id": "book_03_2022",
    "year": "2022",
    "title": {
-    "ko": "매일 너와 함께 — 컬러링북",
+    "ko": "매일 너와 함께",
     "en": "Every Day With You Coloring Book"
    },
+   "subtitle": {
+    "ko": "그림비 컬러링북",
+    "en": "GRIMB Coloring Book"
+   },
    "pub": {
-    "ko": "클 출판사",
-    "en": "Keul Publishing"
-   }
+    "ko": "클",
+    "en": "Keul"
+   },
+   "pubDate": "2022-02-14",
+   "cover": "book_03_2022.jpg",
+   "inStock": true,
+   "url": "https://www.yes24.com/product/goods/106711042"
   },
   {
+   "id": "book_04_2021",
    "year": "2021",
    "title": {
     "ko": "집사와 꽁냥꽁냥",
     "en": "Sweet Moments with My Cat"
    },
+   "subtitle": {
+    "ko": "고양이 둘 집사 둘의 꿀 떨어지는 성장일기",
+    "en": "A Honey-sweet Growing-up Diary of Two Cats and Two Humans"
+   },
    "pub": {
     "ko": "위즈덤하우스",
     "en": "Wisdom House"
-   }
+   },
+   "pubDate": "2021-07-14",
+   "cover": "book_04_2021.jpg",
+   "inStock": true,
+   "url": "https://www.yes24.com/product/goods/102700817"
   },
   {
+   "id": "book_05_2018",
    "year": "2018",
    "title": {
-    "ko": "너의 모든 순간을 사랑해",
+    "ko": "너의 모든 순간을 사랑해 Love Diary",
     "en": "I Love Every Moment of You"
    },
+   "subtitle": null,
    "pub": {
     "ko": "위즈덤하우스",
     "en": "Wisdom House"
-   }
+   },
+   "pubDate": "2018-11-30",
+   "cover": "book_05_2018_love_diary.jpg",
+   "inStock": true,
+   "url": "https://www.yes24.com/product/goods/67091085"
   },
   {
+   "id": "book_06_2018",
    "year": "2018",
    "title": {
-    "ko": "나의 빈칸을 채워줄래요",
+    "ko": "나의 빈칸을 채워줄래요?",
     "en": "Will You Fill My Blank Spaces"
    },
+   "subtitle": {
+    "ko": "내 마음과 꼭 닮은 그림 라디오",
+    "en": "An Illustrated Radio That Mirrors My Heart"
+   },
    "pub": {
-    "ko": "중앙북스",
+    "ko": "중앙북스(books)",
     "en": "Joongang Books"
-   }
+   },
+   "pubDate": "2018-09-10",
+   "cover": "book_06_2018_blank_spaces.jpg",
+   "inStock": true,
+   "url": "https://www.yes24.com/product/goods/64175699"
   },
   {
+   "id": "book_07_2017",
    "year": "2017",
    "title": {
     "ko": "오늘도 네가 좋아",
     "en": "I Like You Again Today"
    },
-   "pub": {
-    "ko": "1984",
-    "en": "1984"
-   }
-  },
-  {
-   "year": "2016",
-   "title": {
-    "ko": "구름껴도맑음",
-    "en": "Sunny Even When Cloudy"
+   "subtitle": {
+    "ko": "배성태의 네 컷 생각",
+    "en": "Bae Seong-tae’s Four-cut Thoughts"
    },
    "pub": {
-    "ko": "중앙북스",
+    "ko": "1984(일구팔사)",
+    "en": "1984"
+   },
+   "pubDate": "2018-02-28",
+   "yearNote": {
+    "ko": "※ 포트폴리오에는 2017년으로 표기되어 있으며, 실제 출간일은 2018년 2월 28일입니다.",
+    "en": "Note: the portfolio lists this as 2017; the actual publication date is 28 February 2018."
+   },
+   "cover": "book_07_2018_today_again.jpg",
+   "inStock": true,
+   "url": "https://www.yes24.com/product/goods/58734636"
+  },
+  {
+   "id": "book_08_2016",
+   "year": "2016",
+   "title": {
+    "ko": "구름 껴도 맑음",
+    "en": "Sunny Even When Cloudy"
+   },
+   "subtitle": {
+    "ko": "달콤한 신혼의 모든 순간",
+    "en": "Every Moment of a Sweet Newlywed Life"
+   },
+   "pub": {
+    "ko": "중앙북스(books)",
     "en": "Joongang Books"
-   }
+   },
+   "pubDate": "2016-11-06",
+   "cover": "book_08_2016.jpg",
+   "inStock": false,
+   "url": null
   }
  ],
  "canvas": [
@@ -1780,10 +1852,13 @@ const DATA = {
       'works.title':'작업물',
       'works.sub':'SELECTED WORKS · COLLABORATIONS',
       'f.all':'전체','f.ill':'일러스트','f.webtoon':'웹툰','f.book':'책','f.pkg':'패키지·굿즈','f.anim':'애니메이션','f.emo':'이모티콘·스티커',
-      'books.tag':'책 — 표지 예정 자리',
-      'books.note':'표지 준비 중',
-      'books.lead':'출간 도서 8권. 표지 이미지는 준비 중이며, 제목과 연도는 포트폴리오·노션 아카이브를 기준으로 정리했습니다.',
-      'books.modalNote':'표지 이미지와 상세 소개는 추후 업데이트 예정입니다.',
+      'books.tag':'책',
+      'books.coverAlt':'표지',
+      'books.lead':'출간한 책 8권. 표지를 누르면 출간 정보를 볼 수 있습니다.',
+      'books.pub':'출간',
+      'books.yes24':'YES24에서 보기',
+      'books.outOfPrint':'절판',
+      'books.outOfPrintNote':'절판된 책입니다. 현재 새 상품은 구매할 수 없습니다.',
       'canvas.title':'캔버스 페인팅 — Oil · Acrylic',
       'canvas.hint':'눌러서 펼치기',
       'canvas.note':'갤러리에서 판매하거나 개인 소장 중인 작품입니다. 전시 중인 작품은 해당 갤러리에, 나머지 작품은 메일이나 인스타그램 DM으로 문의해 주세요.',
@@ -1844,10 +1919,13 @@ const DATA = {
       'works.title':'Works',
       'works.sub':'SELECTED WORKS · COLLABORATIONS',
       'f.all':'All','f.ill':'Illustration','f.webtoon':'Webtoon','f.book':'Books','f.pkg':'Packaging·Goods','f.anim':'Animation','f.emo':'Emoticons·Stickers',
-      'books.tag':'Book — cover placeholder',
-      'books.note':'Cover coming soon',
-      'books.lead':'Eight published books. Cover images are coming soon; titles and years follow the portfolio and Notion archive.',
-      'books.modalNote':'Cover image and full description will be added soon.',
+      'books.tag':'Book',
+      'books.coverAlt':'cover',
+      'books.lead':'Eight published books. Tap a cover for publication details.',
+      'books.pub':'Published',
+      'books.yes24':'View on YES24',
+      'books.outOfPrint':'Out of print',
+      'books.outOfPrintNote':'This edition is out of print and no longer available new.',
       'canvas.title':'Canvas Painting — Oil · Acrylic',
       'canvas.hint':'Tap to open',
       'canvas.note':'Works sold through galleries or held in private collections. For works on view, please contact the gallery; for others, reach out by email or Instagram DM.',
@@ -1966,9 +2044,10 @@ const DATA = {
   }
 
   function bookCard(b, i){
+    var badge = b.inStock ? '' : '<span class="book-badge">' + esc(T('books.outOfPrint')) + '</span>';
     return '<article class="work-card book-card" data-kind="book" data-idx="' + i + '">' +
       '<button type="button" class="work-btn book-btn" aria-haspopup="dialog">' +
-        '<div class="book-cover"><span class="bc-year">' + b.year + '</span><span class="bc-title">' + esc(tr(b.title)) + '</span><span class="bc-note">' + esc(T('books.note')) + '</span></div>' +
+        '<figure class="book-cover">' + badge + '<img src="img/' + b.cover + '" alt="' + esc(tr(b.title)) + ' — ' + esc(T('books.coverAlt')) + '" loading="lazy" decoding="async"></figure>' +
         '<div class="work-info"><span class="work-idx">B' + String(i + 1).padStart(2, '0') + '</span>' +
           '<p class="work-tag">' + esc(T('books.tag')) + '</p>' +
           '<h3 class="work-title">' + esc(tr(b.title)) + '</h3>' +
@@ -2121,11 +2200,17 @@ const DATA = {
   }
   function openBook(idx){
     var b = DATA.books[idx]; if (!b) return;
-    var html = '<div class="modal-text">' +
-        '<p class="modal-tag">' + esc(T('books.tag')) + '</p>' +
+    var meta = [b.year, tr(b.pub), (b.pubDate ? T('books.pub') + ' ' + b.pubDate : '')].filter(Boolean).join(' · ');
+    var link = (b.inStock && b.url) ? '<div class="modal-links"><a class="modal-link" href="' + esc(b.url) + '" target="_blank" rel="noopener">' + esc(T('books.yes24')) + ' ↗</a></div>' : '';
+    var oop = b.inStock ? '' : '<p class="book-note">' + esc(T('books.outOfPrintNote')) + '</p>';
+    var html = '<div class="modal-book-media"><img src="img/' + b.cover + '" alt="' + esc(tr(b.title)) + ' — ' + esc(T('books.coverAlt')) + '"></div>' +
+      '<div class="modal-text">' +
+        '<p class="modal-tag">' + esc(T('books.tag')) + (b.inStock ? '' : ' · ' + esc(T('books.outOfPrint'))) + '</p>' +
         '<h2 class="modal-title" id="modalTitle">' + esc(tr(b.title)) + '</h2>' +
-        '<p class="modal-meta">' + b.year + (tr(b.pub) ? ' · ' + esc(tr(b.pub)) : '') + '</p>' +
-        '<p class="modal-desc">' + esc(T('books.modalNote')) + '</p>' +
+        (b.subtitle ? '<p class="book-sub">' + esc(tr(b.subtitle)) + '</p>' : '') +
+        '<p class="modal-meta">' + esc(meta) + '</p>' +
+        (b.yearNote ? '<p class="book-note">' + esc(tr(b.yearNote)) + '</p>' : '') +
+        oop + link +
       '</div>';
     openModal(html);
   }
