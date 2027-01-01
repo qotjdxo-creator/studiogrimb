@@ -58,8 +58,9 @@ html[data-concept="b"] .topbar{-webkit-backdrop-filter:blur(14px);backdrop-filte
 html[data-concept="c"] .topbar{border-bottom:2px solid #1E44B8}
 .topbar-in{max-width:1280px;margin:0 auto;height:52px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:8px;padding:0 12px}
 .brand{display:block;justify-self:start;font-family:'Barlow Condensed','Pretendard Variable','Pretendard',sans-serif;font-weight:700;font-size:19px;letter-spacing:.09em;white-space:nowrap;padding:6px 0}
-.edition{justify-self:center;display:inline-flex;align-items:center;gap:5px;font-family:'JetBrains Mono','Pretendard Variable','Pretendard',monospace;font-size:10px;font-weight:600;letter-spacing:.08em;white-space:nowrap;background:#1E44B8;color:#F4F3EE;padding:4px 8px;line-height:1.25}
-.edition .ed-sub{display:none}
+.edition{justify-self:center;display:inline-flex;align-items:center;justify-content:center;gap:0;font-family:'JetBrains Mono','Pretendard Variable','Pretendard',monospace;font-size:10px;font-weight:600;letter-spacing:.08em;white-space:nowrap;background:#1E44B8;color:#F4F3EE;padding:4px 10px;line-height:1.25}
+.edition #edMain{display:inline-block;text-indent:.08em}
+.edition .ed-sub,.edition .ed-sub:empty{display:none}
 .langsw{justify-self:end;display:flex;align-items:center;flex:none}
 .langsw button{min-height:44px;min-width:38px;padding:8px 9px;display:inline-flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:700;letter-spacing:.05em;color:inherit;opacity:.5;transition:opacity .2s,background .2s,color .2s}
 .langsw button[aria-pressed="true"]{opacity:1;background:#1E44B8;color:#F4F3EE;background-clip:content-box;box-shadow:inset 0 0 0 0 transparent}
@@ -74,12 +75,13 @@ html[data-concept="c"] .langsw button[aria-pressed="true"]{background:#1E44B8;co
  .langsw button{min-width:34px;padding:8px 6px;font-size:12px}
 }
 @media(min-width:600px){
- .edition .ed-sub{display:inline}
+ .edition .ed-sub:not(:empty){display:inline;margin-left:5px}
 }
 @media(min-width:720px){
  .topbar-in{padding:0 22px;column-gap:12px}
  .brand{font-size:21px}
  .edition{font-size:11px;padding:4px 11px;letter-spacing:.1em}
+ .edition #edMain{text-indent:.1em}
 }
 
 /* ============ Sections shared ============ */
