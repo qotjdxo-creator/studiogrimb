@@ -747,7 +747,8 @@ html[data-concept="c"] .modal-media .spr{background-color:#1b1b1b}
       <h2 class="sec-title" data-i18n="canvas.title">페인팅</h2>
       <p class="sec-sub" data-i18n="canvas.sub">OIL · ACRYLIC</p>
     </header>
-    <details class="canvas-acc" id="canvasAcc"></details>
+    <div class="canvas-preview" id="canvasPreview"></div>
+    <details class="canvas-acc" id="canvasAcc" hidden></details>
   </div>
 </section>
 
@@ -3471,7 +3472,7 @@ const DATA = {
       'works.kicker':'02 — WORKS',
       'works.title':'작업물',
       'works.sub':'SELECTED WORKS · COLLABORATIONS',
-      'works.hint':'탭을 눌러 작업물을 펼쳐 보세요.',
+      'works.hint':'대표작 3점을 미리 보여 드려요. 탭을 눌러 다른 작업물도 펼쳐 보세요.',
       'works.collapseAll':'전체 작업물 접기 ↑',
       'ig.open':'Instagram에서 보기','ig.likes':'좋아요','ig.comments':'댓글','ig.views':'조회수',
       'f.all':'전체','f.ill':'일러스트','f.webtoon':'웹툰','f.book':'책','f.pkg':'패키지·굿즈','f.anim':'애니메이션','f.emo':'이모티콘·스티커',
@@ -3551,7 +3552,7 @@ const DATA = {
       'works.kicker':'02 — WORKS',
       'works.title':'Works',
       'works.sub':'SELECTED WORKS · COLLABORATIONS',
-      'works.hint':'Tap a category to explore works.',
+      'works.hint':'Showing 3 featured works. Tap a category to explore more.',
       'works.collapseAll':'Collapse all works ↑',
       'ig.open':'View on Instagram','ig.likes':'Likes','ig.comments':'Comments','ig.views':'Views',
       'f.all':'All','f.ill':'Illustration','f.webtoon':'Webtoon','f.book':'Books','f.pkg':'Packaging·Goods','f.anim':'Animation','f.emo':'Emoticons·Stickers',
@@ -3624,7 +3625,7 @@ const DATA = {
   function save(k, v){ try { localStorage.setItem(k, v); } catch(e) {} }
 
   var FILTERS = ['all','ill','webtoon','book','pkg','anim','emo'];
-  var NAV = [['#about','소개','About'],['#works','작업물','Works'],['#exhibitions','전시','Exhibitions'],['#shop','샵','Shop'],['#contact','연락','Contact']];
+  var NAV = [['#about','소개','About'],['#works','작업물','Works'],['#painting','페인팅','Paintings'],['#exhibitions','전시','Exhibitions'],['#shop','샵','Shop'],['#contact','연락','Contact']];
   var CAT_OF = { ill:'f.ill', webtoon:'f.webtoon', book:'f.book', pkg:'f.pkg', anim:'f.anim', emo:'f.emo' };
 
   /* ---------- renderers ---------- */
@@ -3744,8 +3745,9 @@ const DATA = {
     var f = state.filter;
     var note = $('#gridNote');
     if (!f) {
-      grid.innerHTML = '';
-      grid.hidden = true;
+      var feat = DATA.works.filter(function(w){ return w.id === 'w01' || w.id === 'w02' || w.id === 'w03'; });
+      grid.hidden = false;
+      grid.innerHTML = feat.map(workCard).join('');
       if (colWrap) colWrap.hidden = true;
       note.textContent = T('works.hint');
       return;
@@ -3759,17 +3761,33 @@ const DATA = {
     note.textContent = f === 'book' ? T('books.lead') : '';
   }
 
+  function canvasCardHtml(c, i, L){
+    var on = c.status === 'on';
+    return '<article class="canvas-card"><button type="button" class="canvas-btn" data-ci="' + i + '" aria-haspopup="dialog">' +
+      '<figure class="canvas-fig"><img src="img/' + c.img + '" alt="' + esc(tr(c.title)) + '" loading="lazy" decoding="async"></figure>' +
+      '<div class="canvas-info"><span class="canvas-status ' + (on ? 'on' : 'sold') + '">' + esc(on ? L['canvas.on'] : L['canvas.sold']) + '</span>' +
+      '<h4>' + esc(tr(c.title)) + '</h4><p>' + esc(tr(c.meta)) + '</p></div></button></article>';
+  }
   function renderCanvas(){
     var L = I18N[state.lang];
-    var cards = DATA.canvas.map(function(c, i){
-      var on = c.status === 'on';
-      return '<article class="canvas-card"><button type="button" class="canvas-btn" data-ci="' + i + '" aria-haspopup="dialog">' +
-        '<figure class="canvas-fig"><img src="img/' + c.img + '" alt="' + esc(tr(c.title)) + '" loading="lazy" decoding="async"></figure>' +
-        '<div class="canvas-info"><span class="canvas-status ' + (on ? 'on' : 'sold') + '">' + esc(on ? L['canvas.on'] : L['canvas.sold']) + '</span>' +
-        '<h4>' + esc(tr(c.title)) + '</h4><p>' + esc(tr(c.meta)) + '</p></div></button></article>';
-    }).join('');
-    $('#canvasAcc').innerHTML = '<summary><span class="acc-name">' + esc(L['canvas.title'] + ' · ' + L['canvas.sub']) + '</span><span class="acc-hint">' + esc(L['canvas.hint']) + '</span><span class="acc-ic" aria-hidden="true"></span></summary>' +
-      '<div class="canvas-body"><p class="canvas-note">' + esc(L['canvas.note']) + '</p><div class="canvas-grid">' + cards + '</div></div>';
+    var top = DATA.canvas.slice(0, 3);
+    var rest = DATA.canvas.slice(3);
+    var prev = $('#canvasPreview');
+    if (prev) {
+      prev.innerHTML = '<p class="canvas-note">' + esc(L['canvas.note']) + '</p><div class="canvas-grid">' +
+        top.map(function(c, i){ return canvasCardHtml(c, i, L); }).join('') + '</div>';
+    }
+    var acc = $('#canvasAcc');
+    if (acc) {
+      if (rest.length) {
+        acc.hidden = false;
+        acc.innerHTML = '<summary><span class="acc-name">' + esc((state.lang === 'en' ? 'More paintings' : '페인팅 더 보기') + ' (' + rest.length + ')') + '</span><span class="acc-hint">' + esc(L['canvas.hint']) + '</span><span class="acc-ic" aria-hidden="true"></span></summary>' +
+          '<div class="canvas-body"><div class="canvas-grid">' + rest.map(function(c, i){ return canvasCardHtml(c, i + 3, L); }).join('') + '</div></div>';
+      } else {
+        acc.hidden = true;
+        acc.innerHTML = '';
+      }
+    }
   }
 
   function renderExhibitions(){
@@ -4103,10 +4121,13 @@ const DATA = {
     if (card.getAttribute('data-kind') === 'work') openWork(card.getAttribute('data-id'));
     else openBook(parseInt(card.getAttribute('data-idx'), 10));
   });
-  $('#canvasAcc').addEventListener('click', function(e){
-    var btn = e.target.closest('.canvas-btn'); if (!btn) return;
-    openCanvas(parseInt(btn.getAttribute('data-ci'), 10));
-  });
+  var paintSec = $('#painting');
+  if (paintSec) {
+    paintSec.addEventListener('click', function(e){
+      var btn = e.target.closest('.canvas-btn'); if (!btn) return;
+      openCanvas(parseInt(btn.getAttribute('data-ci'), 10));
+    });
+  }
   $('#exGrid').addEventListener('click', function(e){
     var btn = e.target.closest('.ex-btn'); if (!btn) return;
     openExh(parseInt(btn.getAttribute('data-ei'), 10));
