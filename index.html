@@ -726,15 +726,26 @@ html[data-concept="c"] .modal-media .spr{background-color:#1b1b1b}
     <div class="filters" id="filters" role="group" aria-label="Works filter"></div>
     <p class="grid-note" id="gridNote"></p>
     <div class="works-grid" id="worksGrid"></div>
+  </div>
+</section>
+
+<!-- 03 PAINTINGS -->
+<section class="sec" id="painting">
+  <div class="wrap">
+    <header class="sec-head">
+      <div class="sec-top"><span class="sec-brand">GRIM_B PORTFOLIO</span><span class="sec-kicker" data-i18n="canvas.kicker">03 — PAINTINGS</span></div>
+      <h2 class="sec-title" data-i18n="canvas.title">페인팅</h2>
+      <p class="sec-sub" data-i18n="canvas.sub">OIL · ACRYLIC</p>
+    </header>
     <details class="canvas-acc" id="canvasAcc"></details>
   </div>
 </section>
 
-<!-- 03 EXHIBITIONS -->
+<!-- 04 EXHIBITIONS -->
 <section class="sec band-paper" id="exhibitions">
   <div class="wrap">
     <header class="sec-head">
-      <div class="sec-top"><span class="sec-brand">GRIM_B PORTFOLIO</span><span class="sec-kicker" data-i18n="ex.kicker">03 — EXHIBITIONS</span></div>
+      <div class="sec-top"><span class="sec-brand">GRIM_B PORTFOLIO</span><span class="sec-kicker" data-i18n="ex.kicker">04 — EXHIBITIONS</span></div>
       <h2 class="sec-title" data-i18n="ex.title">전시</h2>
       <p class="sec-sub" data-i18n="ex.sub">SOLO EXHIBITIONS</p>
     </header>
@@ -750,7 +761,7 @@ html[data-concept="c"] .modal-media .spr{background-color:#1b1b1b}
 <section class="sec band-cobalt" id="shop">
   <div class="wrap">
     <header class="sec-head">
-      <div class="sec-top"><span class="sec-brand">GRIM_B PORTFOLIO</span><span class="sec-kicker" data-i18n="shop.kicker">04 — SHOP</span></div>
+      <div class="sec-top"><span class="sec-brand">GRIM_B PORTFOLIO</span><span class="sec-kicker" data-i18n="shop.kicker">05 — SHOP</span></div>
       <h2 class="sec-title" data-i18n="shop.title">온라인 샵</h2>
       <p class="sec-sub" data-i18n="shop.sub">ONLINE SHOP · SALES POSTS</p>
     </header>
@@ -783,7 +794,7 @@ html[data-concept="c"] .modal-media .spr{background-color:#1b1b1b}
 <footer class="foot" id="contact">
   <div class="wrap">
     <p class="foot-big only-c" aria-hidden="true">STUDIOGRIMB</p>
-    <p class="foot-kicker" data-i18n="foot.kicker">05 — CONTACT</p>
+    <p class="foot-kicker" data-i18n="foot.kicker">06 — CONTACT</p>
     <h2 class="foot-title" data-i18n="foot.title">함께 이야기해요.</h2>
     <p class="foot-desc" data-i18n="foot.desc"></p>
     <div class="foot-links">
@@ -793,14 +804,6 @@ html[data-concept="c"] .modal-media .spr{background-color:#1b1b1b}
     </div>
     <p class="foot-small" data-i18n="foot.small"></p>
     <a class="foot-top" href="#top" data-i18n="foot.top">맨 위로 ↑</a>
-    <details class="alt">
-      <summary><span data-i18n="alt.summary">다른 시안 비교</span><span class="alt-sum">A · B · C</span></summary>
-      <div class="alt-btns" role="group" aria-label="시안 비교">
-        <button type="button" class="alt-btn" data-concept="a" aria-pressed="true" data-i18n="concept.a">A · 갤러리 도록</button>
-        <button type="button" class="alt-btn" data-concept="b" aria-pressed="false" data-i18n="concept.b">B · 아트북 매거진</button>
-        <button type="button" class="alt-btn" data-concept="c" aria-pressed="false" data-i18n="concept.c">C · 전시 포스터</button>
-      </div>
-    </details>
   </div>
 </footer>
 
@@ -3431,11 +3434,13 @@ const DATA = {
       'books.outOfPrint':'절판',
       'books.outOfPrintNote':'절판된 책입니다. 현재 새 상품은 구매할 수 없습니다.',
       'books.reissueNote':'이 초판은 2025년 10주년 기념판으로 재출간되었습니다.',
-      'canvas.title':'캔버스 페인팅 — Oil · Acrylic',
+      'canvas.kicker':'03 — PAINTINGS',
+      'canvas.title':'페인팅',
+      'canvas.sub':'OIL · ACRYLIC',
       'canvas.hint':'눌러서 펼치기',
       'canvas.note':'갤러리에서 판매하거나 개인 소장 중인 작품입니다. 전시 중인 작품은 해당 갤러리에, 나머지 작품은 메일이나 인스타그램 DM으로 문의해 주세요.',
       'canvas.on':'판매 중','canvas.sold':'판매 완료',
-      'ex.kicker':'03 — EXHIBITIONS',
+      'ex.kicker':'04 — EXHIBITIONS',
       'ex.title':'전시',
       'ex.sub':'SOLO EXHIBITIONS',
       'ex.hi':'전시 아카이브 — 팝업 · 콜라보',
@@ -3448,7 +3453,7 @@ const DATA = {
       'gal.thumb':'사진 {i} / {n} 크게 보기',
       'gal.zoom':'대표 사진 크게 보기',
       'gal.prev':'이전 사진','gal.next':'다음 사진','gal.close':'크게 보기 닫기','gal.viewer':'사진 크게 보기',
-      'shop.kicker':'04 — SHOP',
+      'shop.kicker':'05 — SHOP',
       'shop.title':'온라인 샵',
       'shop.sub':'ONLINE SHOP · SALES POSTS',
       'ss.kicker':'NAVER SMARTSTORE',
@@ -3460,7 +3465,7 @@ const DATA = {
       'mp.label':'MARPPLE SHOP',
       'mp.title':'그림비 스토어 — 굿즈',
       'mp.all':'전체 42개 상품 ↗',
-      'foot.kicker':'05 — CONTACT',
+      'foot.kicker':'06 — CONTACT',
       'foot.title':'함께 이야기해요.',
       'foot.desc':'협업과 전시, 작품 문의는 아래로 연락 주세요.',
       'foot.small':'© 2026 STUDIOGRIMB · 그림비. 모든 이미지의 저작권은 그림비에게 있습니다.',
@@ -3510,11 +3515,13 @@ const DATA = {
       'books.outOfPrint':'Out of print',
       'books.outOfPrintNote':'This edition is out of print and no longer available new.',
       'books.reissueNote':'This first edition was reissued in 2025 as the 10th Anniversary Edition.',
-      'canvas.title':'Canvas Painting — Oil · Acrylic',
+      'canvas.kicker':'03 — PAINTINGS',
+      'canvas.title':'Paintings',
+      'canvas.sub':'OIL · ACRYLIC',
       'canvas.hint':'Tap to open',
       'canvas.note':'Works sold through galleries or held in private collections. For works on view, please contact the gallery; for others, reach out by email or Instagram DM.',
       'canvas.on':'On sale','canvas.sold':'Sold out',
-      'ex.kicker':'03 — EXHIBITIONS',
+      'ex.kicker':'04 — EXHIBITIONS',
       'ex.title':'Exhibitions',
       'ex.sub':'SOLO EXHIBITIONS',
       'ex.hi':'Exhibition Archive — Pop-ups & Collaborations',
@@ -3527,7 +3534,7 @@ const DATA = {
       'gal.thumb':'View photo {i} of {n} large',
       'gal.zoom':'View main photo large',
       'gal.prev':'Previous photo','gal.next':'Next photo','gal.close':'Close photo viewer','gal.viewer':'Photo viewer',
-      'shop.kicker':'04 — SHOP',
+      'shop.kicker':'05 — SHOP',
       'shop.title':'Shop & Sales',
       'shop.sub':'ONLINE SHOP · SALES POSTS',
       'ss.kicker':'NAVER SMARTSTORE',
@@ -3539,7 +3546,7 @@ const DATA = {
       'mp.label':'MARPPLE SHOP',
       'mp.title':'GRIM_B Store — Goods',
       'mp.all':'All 42 products ↗',
-      'foot.kicker':'05 — CONTACT',
+      'foot.kicker':'06 — CONTACT',
       'foot.title':'Let’s make something together.',
       'foot.desc':'For collaborations, exhibitions and artwork enquiries, reach out below.',
       'foot.small':'© 2026 STUDIOGRIMB · GRIM_B. All artwork © GRIM_B.',
@@ -3712,7 +3719,7 @@ const DATA = {
         '<div class="canvas-info"><span class="canvas-status ' + (on ? 'on' : 'sold') + '">' + esc(on ? L['canvas.on'] : L['canvas.sold']) + '</span>' +
         '<h4>' + esc(tr(c.title)) + '</h4><p>' + esc(tr(c.meta)) + '</p></div></button></article>';
     }).join('');
-    $('#canvasAcc').innerHTML = '<summary><span class="acc-name">' + esc(L['canvas.title']) + '</span><span class="acc-hint">' + esc(L['canvas.hint']) + '</span><span class="acc-ic" aria-hidden="true"></span></summary>' +
+    $('#canvasAcc').innerHTML = '<summary><span class="acc-name">' + esc(L['canvas.title'] + ' · ' + L['canvas.sub']) + '</span><span class="acc-hint">' + esc(L['canvas.hint']) + '</span><span class="acc-ic" aria-hidden="true"></span></summary>' +
       '<div class="canvas-body"><p class="canvas-note">' + esc(L['canvas.note']) + '</p><div class="canvas-grid">' + cards + '</div></div>';
   }
 
