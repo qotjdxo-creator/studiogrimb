@@ -285,6 +285,10 @@ html[data-concept="c"] .ftab{border:2px solid var(--fg);color:var(--fg);padding:
 html[data-concept="c"] .ftab[aria-pressed="true"]{background:#1E44B8;border-color:#1E44B8;color:#F4F3EE}
 .grid-note{font-size:13px;color:var(--muted);line-height:1.6;margin:-8px 0 20px;max-width:620px}
 .grid-note:empty{display:none}
+.works-collapse-wrap{margin-top:24px;display:flex;justify-content:center}
+.works-collapse-wrap[hidden]{display:none}
+.works-collapse{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-family:'Pretendard Variable','Pretendard',sans-serif;font-size:13.5px;font-weight:700;letter-spacing:.01em;cursor:pointer;transition:background .18s,color .18s}
+.works-collapse:hover,.works-collapse:active{background:var(--accent);color:#F4F3EE}
 .works-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}
 .works-grid[hidden]{display:none}
 .works-grid>*{min-width:0}
@@ -726,6 +730,7 @@ html[data-concept="c"] .modal-media .spr{background-color:#1b1b1b}
     <div class="filters" id="filters" role="group" aria-label="Works filter"></div>
     <p class="grid-note" id="gridNote"></p>
     <div class="works-grid" id="worksGrid"></div>
+    <div class="works-collapse-wrap" id="worksCollapseWrap" hidden><button type="button" class="works-collapse" id="worksCollapse" data-i18n="works.collapseAll">전체 작업물 접기 ↑</button></div>
   </div>
 </section>
 
@@ -3424,6 +3429,7 @@ const DATA = {
       'works.title':'작업물',
       'works.sub':'SELECTED WORKS · COLLABORATIONS',
       'works.hint':'탭을 눌러 작업물을 펼쳐 보세요.',
+      'works.collapseAll':'전체 작업물 접기 ↑',
       'ig.open':'Instagram에서 보기','ig.likes':'좋아요','ig.comments':'댓글','ig.views':'조회수',
       'f.all':'전체','f.ill':'일러스트','f.webtoon':'웹툰','f.book':'책','f.pkg':'패키지·굿즈','f.anim':'애니메이션','f.emo':'이모티콘·스티커',
       'books.tag':'책',
@@ -3476,8 +3482,6 @@ const DATA = {
       'ed.badge':'2027 확정판',
       'ed.sub':'· 갤러리 도록',
       'dock.request':'자료 추가 요청',
-      'alt.summary':'다른 시안 비교',
-      'concept.a':'A · 갤러리 도록','concept.b':'B · 아트북 매거진','concept.c':'C · 전시 포스터'
     },
     en: {
       'hero.aKicker':'ILLUSTRATOR · ARTIST',
@@ -3505,6 +3509,7 @@ const DATA = {
       'works.title':'Works',
       'works.sub':'SELECTED WORKS · COLLABORATIONS',
       'works.hint':'Tap a category to explore works.',
+      'works.collapseAll':'Collapse all works ↑',
       'ig.open':'View on Instagram','ig.likes':'Likes','ig.comments':'Comments','ig.views':'Views',
       'f.all':'All','f.ill':'Illustration','f.webtoon':'Webtoon','f.book':'Books','f.pkg':'Packaging·Goods','f.anim':'Animation','f.emo':'Emoticons·Stickers',
       'books.tag':'Book',
@@ -3557,8 +3562,6 @@ const DATA = {
       'ed.badge':'2027 EDITION',
       'ed.sub':'· Gallery Catalogue',
       'dock.request':'Add materials',
-      'alt.summary':'Compare concepts',
-      'concept.a':'A · Gallery Catalogue','concept.b':'B · Art-book Magazine','concept.c':'C · Exhibition Poster'
     }
   };
 
@@ -3694,15 +3697,18 @@ const DATA = {
 
   function renderWorks(){
     var grid = $('#worksGrid');
+    var colWrap = $('#worksCollapseWrap');
     var f = state.filter;
     var note = $('#gridNote');
     if (!f) {
       grid.innerHTML = '';
       grid.hidden = true;
+      if (colWrap) colWrap.hidden = true;
       note.textContent = T('works.hint');
       return;
     }
     grid.hidden = false;
+    if (colWrap) colWrap.hidden = (f !== 'all');
     var items = DATA.works.filter(function(w){ return f === 'all' || w.cat === f; });
     var html = items.map(workCard).join('');
     if (f === 'all' || f === 'book') html += DATA.books.map(bookCard).join('');
@@ -4028,6 +4034,15 @@ const DATA = {
     state.filter = (state.filter === f) ? null : f;
     renderFilters(); renderWorks();
   });
+  var colBtn = $('#worksCollapse');
+  if (colBtn) {
+    colBtn.addEventListener('click', function(){
+      state.filter = null;
+      renderFilters(); renderWorks();
+      var sec = $('#works');
+      if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
   $('#worksGrid').addEventListener('click', function(e){
     var btn = e.target.closest('.work-btn'); if (!btn) return;
     var card = btn.closest('.work-card');
