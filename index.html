@@ -549,6 +549,11 @@ html[data-concept="c"] .dock a.alt-link{color:#9db3ff}
 .modal-title{font-size:23px;font-weight:800;line-height:1.28;letter-spacing:-.015em;margin-top:6px;word-break:keep-all}
 .modal-meta{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--muted);margin-top:8px;letter-spacing:.02em}
 .modal-desc{margin-top:14px;font-size:15px;line-height:1.72}
+.modal-videos{margin-top:20px;display:flex;flex-direction:column;gap:16px}
+.modal-video-item{border:1px solid var(--line);background:var(--surface);padding:10px}
+.modal-video-label{font-family:'JetBrains Mono','Pretendard Variable','Pretendard',monospace;font-size:11.5px;font-weight:700;color:var(--accent);margin-bottom:8px;letter-spacing:.02em}
+.modal-video-player{display:block;width:100%;max-height:70vh;background:#000}
+.modal-video-item.is-portrait .modal-video-player{max-width:340px;margin:0 auto}
 .modal-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .modal-ig .modal-link{margin-top:0}
 .modal-link{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line2);font-size:13px;font-weight:700}
@@ -1943,18 +1948,33 @@ const DATA = {
      "c": "제작과정 3. 클로즈업 이미지"
     }
    ],
-   "links": [
+   "links": [],
+   "videos": [
     {
-     "label": "애니메이션 보기",
-     "en": "Watch animation",
-     "url": "http://studiogrimb.com/samsung"
+     "src": "https://studiogrimb.com/videos/samsung_01.mp4",
+     "label": {
+      "ko": "애니메이션 1 · 숙면 편",
+      "en": "Animation 1 · Sleep"
+     },
+     "portrait": false
+    },
+    {
+     "src": "https://studiogrimb.com/videos/samsung_02.mp4",
+     "label": {
+      "ko": "애니메이션 2 · 실내데이트 편",
+      "en": "Animation 2 · Indoor Date"
+     },
+     "portrait": false
+    },
+    {
+     "src": "https://studiogrimb.com/videos/samsung_03.mp4",
+     "label": {
+      "ko": "애니메이션 3 · 밤샘작업 편",
+      "en": "Animation 3 · All-Nighter"
+     },
+     "portrait": false
     }
-   ],
-   "link": {
-    "ko": "애니메이션 보기 ↗",
-    "en": "Watch animation ↗"
-   },
-   "url": "http://studiogrimb.com/samsung"
+   ]
   },
   {
    "id": "n10",
@@ -2009,18 +2029,17 @@ const DATA = {
      "c": "제작과정(스케치)"
     }
    ],
-   "links": [
+   "links": [],
+   "videos": [
     {
-     "label": "애니메이션 보기",
-     "en": "Watch animation",
-     "url": "http://studiogrimb.com/hyundai"
+     "src": "https://studiogrimb.com/videos/hyundai_nexo.mp4",
+     "label": {
+      "ko": "현대자동차 넥쏘 TV 시보광고",
+      "en": "Hyundai NEXO TV Time-Signal Ad"
+     },
+     "portrait": false
     }
-   ],
-   "link": {
-    "ko": "애니메이션 보기 ↗",
-    "en": "Watch animation ↗"
-   },
-   "url": "http://studiogrimb.com/hyundai"
+   ]
   },
   {
    "id": "n11",
@@ -2091,21 +2110,45 @@ const DATA = {
    ],
    "links": [
     {
-     "label": "V컬러링 페이지",
-     "en": "V Coloring page",
-     "url": "http://studiogrimb.com/vcolor"
-    },
-    {
      "label": "인스타그램 게시물",
      "en": "Instagram post",
      "url": "https://www.instagram.com/p/CsBKUz4PYXm/"
     }
    ],
-   "link": {
-    "ko": "애니메이션 보기 ↗",
-    "en": "Watch animation ↗"
-   },
-   "url": "http://studiogrimb.com/vcolor"
+   "videos": [
+    {
+     "src": "https://studiogrimb.com/videos/vcolor_01.mp4",
+     "label": {
+      "ko": "01 · 컨셉 1 (가족)",
+      "en": "01 · Concept 1 (Family)"
+     },
+     "portrait": true
+    },
+    {
+     "src": "https://studiogrimb.com/videos/vcolor_02.mp4",
+     "label": {
+      "ko": "02 · 컨셉 2 (친구)",
+      "en": "02 · Concept 2 (Friends)"
+     },
+     "portrait": true
+    },
+    {
+     "src": "https://studiogrimb.com/videos/vcolor_03.mp4",
+     "label": {
+      "ko": "03 · 컨셉 3-1",
+      "en": "03 · Concept 3-1"
+     },
+     "portrait": true
+    },
+    {
+     "src": "https://studiogrimb.com/videos/vcolor_04.mp4",
+     "label": {
+      "ko": "04 · 컨셉 3-2",
+      "en": "04 · Concept 3-2"
+     },
+     "portrait": true
+    }
+   ]
   },
   {
    "id": "n12",
@@ -3953,6 +3996,16 @@ const DATA = {
     lbRender();
   }
 
+  function videosHtml(videos){
+    if (!videos || !videos.length) return '';
+    return '<div class="modal-videos">' + videos.map(function(v){
+      var cls = 'modal-video-item' + (v.portrait ? ' is-portrait' : '');
+      return '<div class="' + cls + '">' +
+        '<p class="modal-video-label">' + esc(tr(v.label)) + '</p>' +
+        '<video class="modal-video-player" controls playsinline preload="metadata" src="' + esc(v.src) + '"></video>' +
+      '</div>';
+    }).join('') + '</div>';
+  }
   function openWork(id){
     var w = null;
     for (var i = 0; i < DATA.works.length; i++) if (DATA.works[i].id === id) { w = DATA.works[i]; break; }
@@ -3968,6 +4021,7 @@ const DATA = {
         '<h2 class="modal-title" id="modalTitle">' + esc(tr(w.title)) + '</h2>' +
         (w.meta ? '<p class="modal-meta">' + esc(tr(w.meta)) + '</p>' : '') +
         '<p class="modal-desc">' + esc(tr(w.desc)) + '</p>' +
+        videosHtml(w.videos) +
         (links.length ? '<div class="modal-links">' + links.map(function(l){ return '<a class="modal-link" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(tr(l.label)) + ' ↗</a>'; }).join('') + '</div>' : '') +
         igBlockHtml(w, true) +
         galleryHtml(gal, false) +
